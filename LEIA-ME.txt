@@ -1,0 +1,35 @@
+CONTROLE DE GANHOS — GUIA RÁPIDO
+
+ARQUIVOS
+- index.html: aplicação e telas
+- style.css: identidade visual responsiva
+- script.js: cálculos, navegação e armazenamento local
+
+COMO EXECUTAR
+1. Extraia o ZIP para uma pasta.
+2. Abra index.html no navegador para uso local.
+3. No celular, publique no GitHub Pages para acessar por um endereço HTTPS.
+
+PUBLICAR NO GITHUB PAGES
+1. Entre em github.com e crie um repositório público, por exemplo: controle-de-ganhos.
+2. Envie index.html, style.css e script.js para a raiz do repositório.
+3. Abra Settings > Pages.
+4. Em Build and deployment, escolha Deploy from a branch.
+5. Selecione a branch main e a pasta /(root), depois salve.
+6. Aguarde a publicação e abra o endereço indicado pelo GitHub Pages.
+
+DADOS E BACKUP
+- Os lançamentos ficam no LocalStorage do navegador e no domínio em que o site foi aberto.
+- Não há sincronização automática entre celular e computador ou entre navegadores.
+- Limpar os dados do navegador pode apagar os lançamentos. Use regularmente “Baixar backup JSON”.
+- O CSV exporta os registros para planilha; o JSON permite restaurar configurações e lançamentos.
+
+REGRAS DOS CÁLCULOS
+- Lucro líquido = ganhos Uber + 99 + outros ganhos - gasolina - outras despesas - reserva de manutenção configurada.
+- A reserva de manutenção é opcional e pode ser um valor por dia ou percentual do faturamento.
+- O simulador mostra faturamento menos o valor abastecido. Não considera manutenção nem outras despesas.
+- O rendimento por hora é calculado quando os horários de início e fim são informados.
+- A autonomia estimada usa valor abastecido / preço por litro x consumo em km/l.
+- Um registro por data. Se já existir um fechamento, o sistema oferece abrir o existente para edição.
+
+Observação: para funcionar sem internet depois de carregado, mantenha os arquivos publicados e carregue o site uma vez. A primeira visita precisa de conexão. Esta versão não inclui cache offline/PWA.

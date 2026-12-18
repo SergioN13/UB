@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d16">
+  <title>Controle de Ganhos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="today-label">PAINEL FINANCEIRO</p>
+        <h1>Controle de <span>Ganhos</span></h1>
+      </div>
+      <button class="avatar" id="open-settings" aria-label="Abrir configurações">⚙</button>
+    </header>
+
+    <main>
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div><p class="muted small">Seu resumo de hoje</p><h2 id="home-date">—</h2></div>
+          <span class="live-dot">● ATUALIZADO</span>
+        </div>
+        <article class="hero-card">
+          <div class="hero-top"><span>Lucro líquido de hoje</span><span class="pill" id="today-rating">Sem dados</span></div>
+          <div class="hero-value" id="today-profit">R$ 0,00</div>
+          <div class="hero-bottom"><span>Faturamento <b id="today-gross">R$ 0,00</b></span><span>Despesas <b id="today-expenses">R$ 0,00</b></span></div>
+        </article>
+        <div class="section-heading"><h3>Indicadores do dia</h3><span class="muted small">Fechamento</span></div>
+        <div class="metric-grid">
+          <article class="metric"><span class="metric-icon green">↗</span><p>Ganhos brutos</p><strong id="metric-gross">R$ 0,00</strong></article>
+          <article class="metric"><span class="metric-icon red">↘</span><p>Gasolina</p><strong id="metric-fuel">R$ 0,00</strong></article>
+          <article class="metric"><span class="metric-icon blue">◷</span><p>Por hora</p><strong id="metric-hour">R$ 0,00</strong></article>
+          <article class="metric"><span class="metric-icon yellow">⌁</span><p>Corridas</p><strong id="metric-rides">0</strong></article>
+          <article class="metric"><span class="metric-icon blue">◴</span><p>Horas</p><strong id="metric-hours">0h</strong></article>
+          <article class="metric"><span class="metric-icon yellow">⌖</span><p>Distância</p><strong id="metric-km">0 km</strong></article>
+        </div>
+        <div class="section-heading"><h3>Resumo do mês</h3><span class="muted small" id="month-label">—</span></div>
+        <div class="summary-card">
+          <div class="summary-line"><span>Faturamento acumulado</span><b id="month-gross">R$ 0,00</b></div>
+          <div class="summary-line"><span>Lucro líquido acumulado</span><b class="positive" id="month-profit">R$ 0,00</b></div>
+          <div class="summary-line"><span>Média de faturamento/dia</span><b id="month-average">R$ 0,00</b></div>
+          <div class="summary-line"><span>Média de lucro por hora</span><b id="month-hour">R$ 0,00</b></div>
+          <div class="summary-line"><span>Gasolina no mês</span><b class="negative" id="month-fuel">R$ 0,00</b></div>
+        </div>
+        <div class="section-heading"><h3>Meta diária de faturamento</h3><b id="goal-label">R$ 0,00</b></div>
+        <div class="progress-track"><div id="goal-progress" class="progress-fill"></div></div>
+        <p class="muted small" id="goal-caption">Cadastre um lançamento para acompanhar sua meta.</p>
+        <button class="primary-btn full" data-go="entry">＋ Registrar fechamento do dia</button>
+      </section>
+
+      <section class="page" id="page-entry">
+        <div class="page-title"><p class="eyebrow">FECHAMENTO DIÁRIO</p><h2>Novo lançamento</h2><p class="muted">Informe os valores do seu dia de trabalho.</p></div>
+        <form id="entry-form" class="panel">
+          <input type="hidden" id="edit-id">
+          <label>Data<input type="date" id="date" required></label>
+          <div class="form-grid">
+            <label>Ganhos Uber (R$)<input type="number" id="uber" min="0" step="0.01" value="0"></label>
+            <label>Ganhos 99 (R$)<input type="number" id="ninetyNine" min="0" step="0.01" value="0"></label>
+          </div>
+          <label>Outros ganhos (R$)<input type="number" id="otherIncome" min="0" step="0.01" value="0"></label>
+          <div class="form-grid">
+            <label>Quantidade de corridas<input type="number" id="rides" min="0" step="1" value="0"></label>
+            <label>Gasolina (R$)<input type="number" id="fuel" min="0" step="0.01" value="0"></label>
+          </div>
+          <label>Outras despesas (R$)<input type="number" id="otherExpenses" min="0" step="0.01" value="0"></label>
+          <div class="form-grid">
+            <label>Início<input type="time" id="start"></label>
+            <label>Encerramento<input type="time" id="end"></label>
+          </div>
+          <div class="form-grid">
+            <label>KM inicial<input type="number" id="kmStart" min="0" step="0.1" value="0"></label>
+            <label>KM final<input type="number" id="kmEnd" min="0" step="0.1" value="0"></label>
+          </div>
+          <label>Observações<textarea id="notes" rows="3" placeholder="Anotações sobre o dia..."></textarea></label>
+          <div class="calc-preview">
+            <div><span>Faturamento</span><b id="preview-gross">R$ 0,00</b></div>
+            <div><span>Despesas</span><b id="preview-expenses" class="negative">R$ 0,00</b></div>
+            <div><span>Lucro líquido</span><b id="preview-profit" class="positive">R$ 0,00</b></div>
+            <div><span>Lucro por hora</span><b id="preview-hour">R$ 0,00</b></div>
+          </div>
+          <button class="primary-btn full" type="submit" id="save-entry">Salvar lançamento</button>
+          <button class="ghost-btn full hidden" type="button" id="cancel-edit">Cancelar edição</button>
+          <p class="form-hint" id="entry-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="page" id="page-simulator">
+        <div class="page-title"><p class="eyebrow">PLANEJAMENTO</p><h2>Simulador de gasolina</h2><p class="muted">Descubra quanto sobra depois de abastecer.</p></div>
+        <div class="panel">
+          <label>Quanto pretende abastecer? (R$)<input type="number" id="sim-fuel" min="0" step="0.01" value="30"></label>
+          <label>Preço do litro (R$)<input type="number" id="sim-price" min="0.01" step="0.01" value="6.60"></label>
+          <label>Consumo da moto (km/l)<input type="number" id="sim-consumption" min="0.1" step="0.1" value="40"></label>
+          <label>Quanto pretende faturar? (R$)<input type="number" id="sim-income" min="0" step="0.01" value="150"></label>
+          <div class="sim-results">
+            <div class="sim-main"><span>Após descontar a gasolina</span><strong id="sim-left">R$ 120,00</strong><small>Faturamento menos abastecimento</small></div>
+            <div class="form-grid">
+              <div class="sim-stat"><span>Litros</span><b id="sim-liters">4,55 L</b></div>
+              <div class="sim-stat"><span>Autonomia estimada</span><b id="sim-range">182 km</b></div>
+              <div class="sim-stat"><span>Para recuperar combustível</span><b id="sim-break">R$ 30,00</b></div>
+              <div class="sim-stat"><span>Faturamento consumido</span><b id="sim-percent">20%</b></div>
+            </div>
+          </div>
+          <p class="form-hint">Este cálculo considera somente o abastecimento. Não representa lucro líquido: ainda podem existir manutenção e outras despesas.</p>
+        </div>
+        <div class="section-heading"><h3>Simulações rápidas</h3><span class="muted small">Toque para testar</span></div>
+        <div class="quick-values">
+          <button data-amount="20">R$ 20</button><button data-amount="30">R$ 30</button><button data-amount="40">R$ 40</button><button data-amount="50">R$ 50</button><button data-amount="60">R$ 60</button>
+        </div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="page-title"><p class="eyebrow">SEUS REGISTROS</p><h2>Histórico</h2><p class="muted">Consulte e gerencie seus fechamentos.</p></div>
+        <div class="filter-row">
+          <label class="filter-field">Mês<input type="month" id="filter-month"></label>
+          <label class="filter-field">A partir de<input type="date" id="filter-from"></label>
+          <label class="filter-field">Até<input type="date" id="filter-to"></label>
+        </div>
+        <div class="history-total"><span id="history-count">0 registros</span><b id="history-profit">R$ 0,00</b></div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-title"><p class="eyebrow">ANÁLISE FINANCEIRA</p><h2>Relatórios</h2><p class="muted">Acompanhe a evolução do seu trabalho.</p></div>
+        <label>Período<select id="report-period"><option value="month">Este mês</option><option value="30">Últimos 30 dias</option><option value="7">Últimos 7 dias</option><option value="all">Todo o período</option></select></label>
+        <div class="metric-grid report-grid">
+          <article class="metric"><p>Faturamento</p><strong id="report-gross">R$ 0,00</strong></article>
+          <article class="metric"><p>Lucro líquido</p><strong id="report-profit">R$ 0,00</strong></article>
+          <article class="metric"><p>Média por dia</p><strong id="report-average">R$ 0,00</strong></article>
+          <article class="metric"><p>Ganho por hora</p><strong id="report-hour">R$ 0,00</strong></article>
+          <article class="metric"><p>Gasolina</p><strong id="report-fuel">R$ 0,00</strong></article>
+          <article class="metric"><p>Despesas/receita</p><strong id="report-expense-pct">0%</strong></article>
+        </div>
+        <div class="panel chart-panel"><div class="section-heading"><h3>Faturamento x lucro</h3><span class="muted small">Por dia</span></div><div id="chart" class="bar-chart"><p class="empty-state">Ainda não há dados suficientes.</p></div><div class="chart-legend"><span><i class="legend-gross"></i> Faturamento</span><span><i class="legend-profit"></i> Lucro</span></div></div>
+        <div class="summary-card">
+          <div class="summary-line"><span>Dias trabalhados</span><b id="report-days">0</b></div>
+          <div class="summary-line"><span>Melhor dia</span><b id="report-best">—</b></div>
+          <div class="summary-line"><span>Pior dia</span><b id="report-worst">—</b></div>
+          <div class="summary-line"><span>Corridas realizadas</span><b id="report-rides">0</b></div>
+          <div class="summary-line"><span>Quilômetros percorridos</span><b id="report-km">0 km</b></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-title"><p class="eyebrow">PERSONALIZAÇÃO</p><h2>Configurações</h2><p class="muted">Ajuste os parâmetros do seu controle.</p></div>
+        <form id="settings-form" class="panel">
+          <label>Seu nome<input id="setting-name" type="text" placeholder="Como deseja ser chamado?"></label>
+          <label>Modelo da motocicleta<input id="setting-bike" type="text" placeholder="Ex.: Yamaha FZ15"></label>
+          <div class="form-grid">
+            <label>Consumo (km/l)<input id="setting-consumption" type="number" min="0.1" step="0.1"></label>
+            <label>Gasolina (R$/litro)<input id="setting-price" type="number" min="0.01" step="0.01"></label>
+          </div>
+          <div class="form-grid">
+            <label>Meta diária (R$)<input id="setting-daily" type="number" min="0" step="0.01"></label>
+            <label>Meta mensal (R$)<input id="setting-monthly" type="number" min="0" step="0.01"></label>
+          </div>
+          <label>Meta semanal (R$)<input id="setting-weekly" type="number" min="0" step="0.01"></label>
+          <label>Meta de horas por dia<input id="setting-hours" type="number" min="0" step="0.5"></label>
+          <div class="form-grid">
+            <label>Reserva manutenção<input id="setting-reserve" type="number" min="0" step="0.01"></label>
+            <label>Tipo da reserva<select id="setting-reserve-type"><option value="fixed">R$ por dia</option><option value="percent">% do faturamento</option></select></label>
+          </div>
+          <button class="primary-btn full" type="submit">Salvar configurações</button>
+          <p class="form-hint" id="settings-message"></p>
+        </form>
+        <div class="section-heading"><h3>Dados e segurança</h3></div>
+        <div class="panel tools-panel">
+          <button class="tool-button" id="export-csv">⇩ <span><b>Exportar CSV</b><small>Planilha compatível com Excel</small></span></button>
+          <button class="tool-button" id="backup-json">⇩ <span><b>Baixar backup JSON</b><small>Guarde uma cópia dos seus dados</small></span></button>
+          <label class="tool-button file-tool">⇧ <span><b>Restaurar backup JSON</b><small>Importar dados de um backup</small></span><input type="file" id="restore-json" accept=".json,application/json"></label>
+          <button class="tool-button danger-tool" id="clear-data">⌫ <span><b>Apagar todos os registros</b><small>Esta ação não poderá ser desfeita</small></span></button>
+        </div>
+        <p class="footer-note">Seus dados ficam armazenados neste navegador. Faça backups regularmente para evitar perdas ao limpar os dados do navegador ou trocar de aparelho.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item active" data-page="home"><span>⌂</span><small>Início</small></button>
+      <button class="nav-item" data-page="entry"><span>＋</span><small>Lançar</small></button>
+      <button class="nav-item" data-page="simulator"><span>◉</span><small>Simular</small></button>
+      <button class="nav-item" data-page="history"><span>▤</span><small>Histórico</small></button>
+      <button class="nav-item" data-page="reports"><span>▥</span><small>Relatórios</small></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
